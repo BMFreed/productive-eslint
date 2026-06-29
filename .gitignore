@@ -3,3 +3,7 @@ dist
 .eslint-snapshots
 .idea
 .vscode
+.DS_Store
+.node-version
+.codex/
+.mimocode/

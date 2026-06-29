@@ -3,7 +3,7 @@
 The public entry point is `createConfig(options)`.
 
 ```ts
-import { createConfig, Preset } from 'productive-eslint'
+import { createConfig, Preset } from '@stelsovich1/productive-eslint'
 
 export default createConfig({
   preset: Preset.RECOMMENDED,
@@ -85,7 +85,7 @@ Normalization rules are:
 `react: { enabled: false, compiler: true }` is invalid and throws a
 configuration error because compiler checks are a sub-mode of the React stack.
 
-If an option is omitted, `productive-eslint` tries to detect the package in the
+If an option is omitted, `@stelsovich1/productive-eslint` tries to detect the package in the
 current project. In monorepos, explicit options are usually clearer when the
 shared ESLint wrapper is used by many package roots.
 
@@ -96,7 +96,7 @@ before `tailwind: { cssConfigPath }` can be enabled.
 For React + shadCN projects, the recommended baseline is:
 
 ```ts
-import { createConfig, Preset } from 'productive-eslint'
+import { createConfig, Preset } from '@stelsovich1/productive-eslint'
 
 export default createConfig({
   fsd: false,

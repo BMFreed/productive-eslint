@@ -1,6 +1,6 @@
-# productive-eslint Documentation
+# @stelsovich1/productive-eslint Documentation
 
-`productive-eslint` has two deliberately separate jobs:
+`@stelsovich1/productive-eslint` has two deliberately separate jobs:
 
 - provide a permanent ESLint flat config for mechanical repository-wide linting;
 - provide explicit, on-demand diagnostics for review and audit tasks.
@@ -42,4 +42,3 @@ flowchart TD
 - Custom analyzer logic should enrich, classify, rank, and summarize findings,
   not create a second independent lint universe.
 - Markdown is the default human- and agent-readable output for the current CLI.
-

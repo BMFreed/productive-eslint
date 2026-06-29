@@ -5,7 +5,7 @@ It is heavily inspired by Evgeny Orekhov's [eslint-config-hardcore](https://gith
 The default preset is intentionally limited to rules that are safe as permanent lint noise: autofixable rules plus trivial
 non-autofixable checks that do not require architecture, API, or product decisions.
 
-`productive-eslint` targets modern TypeScript-only ESM codebases. Project configs must use `eslint.config.ts` or `eslint.config.mts`.
+`@stelsovich1/productive-eslint` targets modern TypeScript-only ESM codebases. Project configs must use `eslint.config.ts` or `eslint.config.mts`.
 
 Documentation:
 
@@ -17,9 +17,9 @@ Documentation:
 
 ### 📦 Installation
 ```bash
-pnpm add -D productive-eslint eslint typescript prettier prettier-plugin-jsdoc
+pnpm add -D @stelsovich1/productive-eslint eslint typescript prettier prettier-plugin-jsdoc
 # or
-npm i -D productive-eslint eslint typescript prettier prettier-plugin-jsdoc
+npm i -D @stelsovich1/productive-eslint eslint typescript prettier prettier-plugin-jsdoc
 ```
 
 If you enable Tailwind support, install `tailwindcss` in the target project too.
@@ -34,7 +34,7 @@ If you enable Tailwind support, install `tailwindcss` in the target project too.
 
 2. Create `eslint.config.ts` or `eslint.config.mts` in project root:
    ````typescript
-   import { createConfig } from 'productive-eslint'
+   import { createConfig } from '@stelsovich1/productive-eslint'
 
    export default createConfig()
    ````
@@ -72,7 +72,7 @@ By default, `react`, `vue`, and `rxjs` are auto-detected based on installed pack
 ### Presets
 
 ```ts
-import { createConfig, Preset } from 'productive-eslint'
+import { createConfig, Preset } from '@stelsovich1/productive-eslint'
 ```
 
 `Preset.AUTO_FIXABLE` enables only rules with reliable ESLint autofix support.
@@ -98,7 +98,7 @@ export default createConfig({
 When the ESLint config lives at the **workspace root**, auto-detection may not find packages installed only in sub-packages. In this case, enable framework configs explicitly:
 
 ```ts
-import { createConfig } from 'productive-eslint'
+import { createConfig } from '@stelsovich1/productive-eslint'
 
 export default createConfig({
   react: true,
@@ -114,7 +114,7 @@ To opt into React Compiler readiness checks without adding another top-level
 flag:
 
 ```ts
-import { createConfig } from 'productive-eslint'
+import { createConfig } from '@stelsovich1/productive-eslint'
 
 export default createConfig({
   react: {
@@ -126,7 +126,7 @@ export default createConfig({
 For a React + shadCN UI kit, prefer an explicit setup:
 
 ```ts
-import { createConfig, Preset } from 'productive-eslint'
+import { createConfig, Preset } from '@stelsovich1/productive-eslint'
 
 export default createConfig({
   fsd: false,
@@ -228,5 +228,8 @@ also carries internal capability metadata used by framework-specific analyzers.
 
 ---
 
-📄 License: MIT © Bogdan Binitskiy
-💻 Contributor: [Roman Nikitin](https://github.com/Stelsovich1)
+License: MIT
+
+Maintained by [Roman Nikitin](https://github.com/Stelsovich1) as a fork of
+[BMFreed/productive-eslint](https://github.com/BMFreed/productive-eslint),
+originally authored by Bogdan Binitskiy.

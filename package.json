@@ -1,20 +1,23 @@
 {
-  "name": "productive-eslint",
+  "name": "@stelsovich1/productive-eslint",
   "type": "module",
-  "version": "4.1.0",
+  "version": "1.0.0",
   "packageManager": "pnpm@10.26.2+sha512.0e308ff2005fc7410366f154f625f6631ab2b16b1d2e70238444dd6ae9d630a8482d92a451144debc492416896ed16f7b114a86ec68b8404b2443869e68ffda6",
-  "description": "Mildly strict and sufficiently practical ESLint config based on Evgeny Orekhov's eslint-config-hardcore",
-  "author": "Bogdan Binitskiy",
+  "description": "Fork of BMFreed/productive-eslint with additional rules and tooling improvements. Mildly strict and sufficiently practical ESLint config based on Evgeny Orekhov's eslint-config-hardcore",
+  "author": "Roman Nikitin",
   "contributors": [
     {
-      "name": "Roman Nikitin",
-      "url": "https://github.com/Stelsovich1"
+      "name": "Bogdan Binitskiy",
+      "url": "https://github.com/BMFreed"
     }
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BMFreed/productive-eslint.git"
+    "url": "git+https://github.com/Stelsovich1/productive-eslint.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "eslint",
