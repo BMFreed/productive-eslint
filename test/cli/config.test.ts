@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
@@ -29,10 +35,10 @@ interface ICapabilitySnapshot {
     compiler: boolean
     enabled: boolean
   }
-  storybook: {
+  rxjs: {
     enabled: boolean
   }
-  rxjs: {
+  storybook: {
     enabled: boolean
   }
   tailwind:
@@ -53,7 +59,7 @@ interface ICapabilitySnapshot {
 interface IAutofixAuditResult {
   errorCount: number
   outputChanged: boolean
-  ruleIds: Array<string | null>
+  ruleIds: (string | null)[]
 }
 
 const runNodeJson = <T>(script: string): T =>
@@ -181,7 +187,7 @@ const createTailwindMissingProject = (): string => {
 }
 
 const auditStorybookAutofixes = (): Record<string, IAutofixAuditResult> =>
-  runNodeJson<Record<string, IAutofixAuditResult>>(`
+  runNodeJson<Record<string, IAutofixAuditResult>>(String.raw`
     import { ESLint } from 'eslint'
     import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
     import { tmpdir } from 'node:os'
@@ -226,42 +232,42 @@ const auditStorybookAutofixes = (): Record<string, IAutofixAuditResult> =>
     const cases = {
       defaultExports: {
         file: 'defaultExports.stories.tsx',
-        source: 'export const Primary = {}\\n',
+        source: 'export const Primary = {}\n',
       },
       hierarchySeparator: {
         file: 'hierarchySeparator.stories.tsx',
         source:
-          'import type { Meta } from \\'@storybook/react-vite\\'\\nconst Button = () => null\\nexport default { title: \\'Atoms|Button\\', component: Button } satisfies Meta<typeof Button>\\n',
+          'import type { Meta } from \'@storybook/react-vite\'\nconst Button = () => null\nexport default { title: \'Atoms|Button\', component: Button } satisfies Meta<typeof Button>\n',
       },
       useStorybookTestingLibrary: {
         file: 'useStorybookTestingLibrary.stories.tsx',
         source:
-          'import type { Meta, StoryObj } from \\'@storybook/react-vite\\'\\nimport { within } from \\'@testing-library/dom\\'\\nconst Button = () => null\\nconst meta = { component: Button } satisfies Meta<typeof Button>\\nexport default meta\\ntype Story = StoryObj<typeof meta>\\nexport const Primary: Story = { async play({ canvasElement }) { within(canvasElement) } }\\n',
+          'import type { Meta, StoryObj } from \'@storybook/react-vite\'\nimport { within } from \'@testing-library/dom\'\nconst Button = () => null\nconst meta = { component: Button } satisfies Meta<typeof Button>\nexport default meta\ntype Story = StoryObj<typeof meta>\nexport const Primary: Story = { async play({ canvasElement }) { within(canvasElement) } }\n',
       },
       metaSatisfiesType: {
         file: 'metaSatisfiesType.stories.tsx',
         source:
-          'const Button = () => null\\nexport default { component: Button }\\nexport const Primary = {}\\n',
+          'const Button = () => null\nexport default { component: Button }\nexport const Primary = {}\n',
       },
       noRedundantStoryName: {
         file: 'noRedundantStoryName.stories.tsx',
         source:
-          'import type { Meta, StoryObj } from \\'@storybook/react-vite\\'\\nconst Button = () => null\\nconst meta = { component: Button } satisfies Meta<typeof Button>\\nexport default meta\\ntype Story = StoryObj<typeof meta>\\nexport const Primary: Story = { name: \\'Primary\\' }\\n',
+          'import type { Meta, StoryObj } from \'@storybook/react-vite\'\nconst Button = () => null\nconst meta = { component: Button } satisfies Meta<typeof Button>\nexport default meta\ntype Story = StoryObj<typeof meta>\nexport const Primary: Story = { name: \'Primary\' }\n',
       },
       noTitlePropertyInMeta: {
         file: 'noTitlePropertyInMeta.stories.tsx',
         source:
-          'import type { Meta } from \\'@storybook/react-vite\\'\\nconst Button = () => null\\nexport default { title: \\'Atoms/Button\\', component: Button } satisfies Meta<typeof Button>\\nexport const Primary = {}\\n',
+          'import type { Meta } from \'@storybook/react-vite\'\nconst Button = () => null\nexport default { title: \'Atoms/Button\', component: Button } satisfies Meta<typeof Button>\nexport const Primary = {}\n',
       },
       preferPascalCase: {
         file: 'preferPascalCase.stories.tsx',
         source:
-          'import type { Meta, StoryObj } from \\'@storybook/react-vite\\'\\nconst Button = () => null\\nconst meta = { component: Button } satisfies Meta<typeof Button>\\nexport default meta\\ntype Story = StoryObj<typeof meta>\\nexport const primary: Story = {}\\n',
+          'import type { Meta, StoryObj } from \'@storybook/react-vite\'\nconst Button = () => null\nconst meta = { component: Button } satisfies Meta<typeof Button>\nexport default meta\ntype Story = StoryObj<typeof meta>\nexport const primary: Story = {}\n',
       },
       useStorybookExpect: {
         file: 'useStorybookExpect.stories.tsx',
         source:
-          'import type { Meta, StoryObj } from \\'@storybook/react-vite\\'\\nimport { expect } from \\'vitest\\'\\nconst Button = () => null\\nconst meta = { component: Button } satisfies Meta<typeof Button>\\nexport default meta\\ntype Story = StoryObj<typeof meta>\\nexport const Primary: Story = { async play() { expect(true).toBe(true) } }\\n',
+          'import type { Meta, StoryObj } from \'@storybook/react-vite\'\nimport { expect } from \'vitest\'\nconst Button = () => null\nconst meta = { component: Button } satisfies Meta<typeof Button>\nexport default meta\ntype Story = StoryObj<typeof meta>\nexport const Primary: Story = { async play() { expect(true).toBe(true) } }\n',
       },
     }
 
@@ -301,10 +307,7 @@ const auditStorybookAutofixes = (): Record<string, IAutofixAuditResult> =>
     console.log(JSON.stringify(results))
   `)
 
-const buildOptionsExpression = (
-  preset: string,
-  optionsExpression?: string,
-) =>
+const buildOptionsExpression = (preset: string, optionsExpression?: string) =>
   optionsExpression ??
   `{
     preset: Preset.${preset},
@@ -390,10 +393,7 @@ const hasNamedConfig = (
   return JSON.parse(output) as boolean
 }
 
-const collectCapabilities = (
-  optionsExpression?: string,
-  cwd = process.cwd(),
-) =>
+const collectCapabilities = (optionsExpression?: string, cwd = process.cwd()) =>
   runNodeJson<ICapabilitySnapshot>(`
     import process from 'node:process'
     const { createConfig, Preset } = await import('./dist/index.config.js')
@@ -547,10 +547,10 @@ test('react and tailwind rule blocks are exposed when explicitly enabled', () =>
     { config: {} },
   ])
   assert.ok(tailwindRecommendedRules)
-  assert.deepEqual(
-    tailwindRecommendedRules['tailwindcss/classnames-order'],
-    ['error', { config: {} }],
-  )
+  assert.deepEqual(tailwindRecommendedRules['tailwindcss/classnames-order'], [
+    'error',
+    { config: {} },
+  ])
   assert.equal(
     tailwindRecommendedRules['tailwindcss/no-contradicting-classname'],
     undefined,
@@ -565,10 +565,7 @@ test('react config normalization preserves boolean compatibility and nests compi
     hasNamedConfig('react/rules', '{ react: { enabled: true } }'),
     true,
   )
-  assert.equal(
-    hasNamedConfig('react-compiler/rules', '{ react: true }'),
-    false,
-  )
+  assert.equal(hasNamedConfig('react-compiler/rules', '{ react: true }'), false)
   assert.equal(
     hasNamedConfig('react-compiler/rules', '{ react: { compiler: true } }'),
     true,
@@ -612,16 +609,16 @@ test('runtime marker capabilities reflect enabled features without config-shape 
   assert.deepEqual(minimal, {
     architecture: { enabled: true },
     react: { compiler: false, enabled: false },
-    storybook: { enabled: false },
     rxjs: { enabled: false },
+    storybook: { enabled: false },
     tailwind: { enabled: false, vueTemplates: false },
     vue: { enabled: false },
   })
   assert.deepEqual(ui, {
     architecture: { enabled: false },
     react: { compiler: true, enabled: true },
-    storybook: { enabled: false },
     rxjs: { enabled: true },
+    storybook: { enabled: false },
     tailwind: {
       cssConfigPath: 'scripts/rules-snapshot/tailwind.css',
       enabled: true,
@@ -658,9 +655,10 @@ test('storybook rule blocks are exposed when explicitly enabled', () => {
     'error',
   )
   assert.equal(storybookAutoRules['storybook/await-interactions'], undefined)
+  assert.equal(storybookAutoRules['storybook/meta-satisfies-type'], undefined)
   assert.equal(
-    storybookAutoRules['storybook/meta-satisfies-type'],
-    undefined,
+    storybookRecommendedRules['storybook/static-csf-properties'],
+    'error',
   )
   assert.equal(
     storybookRecommendedRules['storybook/meta-satisfies-type'],
@@ -674,10 +672,7 @@ test('storybook rule blocks are exposed when explicitly enabled', () => {
     storybookRecommendedRules['storybook/no-uninstalled-addons'],
     'error',
   )
-  assert.equal(
-    storybookConfigRules['storybook/no-uninstalled-addons'],
-    'error',
-  )
+  assert.equal(storybookConfigRules['storybook/no-uninstalled-addons'], 'error')
 })
 
 test('storybook config normalization keeps support opt-in', () => {
@@ -716,8 +711,8 @@ test('runtime marker capabilities include storybook support', () => {
   assert.deepEqual(withStorybook, {
     architecture: { enabled: true },
     react: { compiler: false, enabled: false },
-    storybook: { enabled: true },
     rxjs: { enabled: false },
+    storybook: { enabled: true },
     tailwind: { enabled: false, vueTemplates: false },
     vue: { enabled: false },
   })
@@ -726,31 +721,33 @@ test('runtime marker capabilities include storybook support', () => {
 test('storybook auto-fixable preset contains only empirically confirmed autofixes', () => {
   const audit = auditStorybookAutofixes()
 
-  assert.deepEqual(audit.defaultExports, {
-    errorCount: 0,
-    outputChanged: true,
-    ruleIds: [],
-  })
-  assert.deepEqual(audit.hierarchySeparator, {
-    errorCount: 0,
-    outputChanged: true,
-    ruleIds: [],
-  })
-  assert.deepEqual(audit.useStorybookTestingLibrary, {
-    errorCount: 0,
-    outputChanged: true,
-    ruleIds: [],
-  })
-  assert.equal(audit.metaSatisfiesType.errorCount, 0)
-  assert.deepEqual(audit.metaSatisfiesType.ruleIds, [])
-  assert.equal(audit.noRedundantStoryName.errorCount, 0)
-  assert.deepEqual(audit.noRedundantStoryName.ruleIds, [])
-  assert.equal(audit.noTitlePropertyInMeta.errorCount, 0)
-  assert.deepEqual(audit.noTitlePropertyInMeta.ruleIds, [])
-  assert.equal(audit.preferPascalCase.errorCount, 0)
-  assert.deepEqual(audit.preferPascalCase.ruleIds, [])
-  assert.equal(audit.useStorybookExpect.errorCount, 0)
-  assert.deepEqual(audit.useStorybookExpect.ruleIds, [])
+  for (const key of [
+    'defaultExports',
+    'hierarchySeparator',
+    'useStorybookTestingLibrary',
+  ]) {
+    assert.deepEqual(
+      audit[key],
+      {
+        errorCount: 0,
+        outputChanged: true,
+        ruleIds: [],
+      },
+      key,
+    )
+  }
+  for (const key of [
+    'metaSatisfiesType',
+    'noRedundantStoryName',
+    'noTitlePropertyInMeta',
+    'preferPascalCase',
+    'useStorybookExpect',
+  ]) {
+    const result = audit[key]
+    assert.ok(result, key)
+    assert.equal(result.errorCount, 0, key)
+    assert.deepEqual(result.ruleIds, [], key)
+  }
 })
 
 test('react default preset lints TSX fixtures without runtime rule crashes', () => {
@@ -824,10 +821,7 @@ test('tailwind support fails early with a clear install hint when missing', () =
 
     assert.equal(result.ok, false)
     assert.match(result.message ?? '', /tailwindcss/u)
-    assert.match(
-      result.message ?? '',
-      /tailwind: \{ cssConfigPath \}/u,
-    )
+    assert.match(result.message ?? '', /tailwind: \{ cssConfigPath \}/u)
   } finally {
     rmSync(projectDir, { force: true, recursive: true })
   }

@@ -5,12 +5,7 @@ import boundaries from 'eslint-plugin-boundaries'
 import type { TFlatConfigItem } from '../utils/presets'
 
 export type TArchitectureElementType =
-  | 'app'
-  | 'entities'
-  | 'features'
-  | 'pages'
-  | 'shared'
-  | 'widgets'
+  'app' | 'entities' | 'features' | 'pages' | 'shared' | 'widgets'
 
 export interface IArchitectureElementMatch {
   elementName?: string
@@ -59,39 +54,53 @@ export const architectureDependenciesRule = [
   'error',
   {
     default: 'disallow',
-    rules: [
+    policies: [
       {
         allow: {
-          to: { type: ['pages', 'widgets', 'features', 'entities', 'shared'] },
+          to: {
+            element: {
+              type: ['pages', 'widgets', 'features', 'entities', 'shared'],
+            },
+          },
         },
-        from: { type: 'app' },
+        from: { element: { type: 'app' } },
       },
       {
-        allow: { to: { type: ['widgets', 'features', 'entities', 'shared'] } },
-        from: { type: 'pages' },
+        allow: {
+          to: {
+            element: { type: ['widgets', 'features', 'entities', 'shared'] },
+          },
+        },
+        from: { element: { type: 'pages' } },
       },
       {
-        allow: { to: { type: ['features', 'entities', 'shared'] } },
-        from: { type: 'widgets' },
+        allow: {
+          to: { element: { type: ['features', 'entities', 'shared'] } },
+        },
+        from: { element: { type: 'widgets' } },
       },
       {
-        allow: { to: { type: ['entities', 'shared'] } },
-        from: { type: 'features' },
+        allow: { to: { element: { type: ['entities', 'shared'] } } },
+        from: { element: { type: 'features' } },
       },
       {
-        allow: { to: { type: ['shared'] } },
-        from: { type: 'entities' },
+        allow: { to: { element: { type: ['shared'] } } },
+        from: { element: { type: 'entities' } },
       },
       {
-        allow: { to: { type: ['shared'] } },
-        from: { type: 'shared' },
+        allow: { to: { element: { type: ['shared'] } } },
+        from: { element: { type: 'shared' } },
       },
       {
         disallow: {
-          to: { internalPath: [...ARCHITECTURE_PRIVATE_ENTRY_PATTERNS] },
+          to: {
+            element: {
+              fileInternalPath: [...ARCHITECTURE_PRIVATE_ENTRY_PATTERNS],
+            },
+          },
         },
         message: 'private-entry',
-        to: { type: [...ARCHITECTURE_PUBLIC_ELEMENT_TYPES] },
+        to: { element: { type: [...ARCHITECTURE_PUBLIC_ELEMENT_TYPES] } },
       },
     ],
   },

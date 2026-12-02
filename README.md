@@ -24,6 +24,8 @@ npm i -D @stelsovich1/productive-eslint eslint typescript prettier prettier-plug
 
 If you enable Tailwind support, install `tailwindcss` in the target project too.
 
+Set `storybook: true` to lint stories and Storybook configuration. The preset supports Storybook 10.6.2 and later 10.x releases, and Storybook 11.x.
+
 ---
 
 ### 🚀 Usage

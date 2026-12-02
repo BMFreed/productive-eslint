@@ -5,6 +5,7 @@ import { FlatConfigComposer } from 'eslint-flat-config-utils'
 import prettier from 'eslint-plugin-prettier'
 import globals from 'globals'
 
+import type { IOptions } from './config/types'
 import type { TFlatConfigItem } from './utils/presets'
 
 import { boundariesConfig } from './boundaries.config'
@@ -12,7 +13,6 @@ import { buildReactConfigs } from './config/react.feature'
 import { resolveNormalizedOptions } from './config/runtime'
 import { buildStorybookConfigs } from './config/storybook.feature'
 import { buildTailwindConfigs } from './config/tailwind.feature'
-import type { IOptions, IReactOptions, ITailwindOptions } from './config/types'
 import { buildVueConfigs } from './config/vue.feature'
 import { cssConfig } from './css.config'
 import { disablesConfigs } from './disables.config'
@@ -44,7 +44,7 @@ import {
   GLOB_YAML,
 } from './utils/globs'
 import { markProductiveComposer } from './utils/marker'
-import { mergePresetConfigs, Preset } from './utils/presets'
+import { mergePresetConfigs } from './utils/presets'
 import { yamlConfig } from './yaml.config'
 
 // TODO there was no-relative-import-paths plugin, but it's not compatible with eslint 10
@@ -66,7 +66,9 @@ import { yamlConfig } from './yaml.config'
  * @param options.vue Enable Vue rules. Auto-detected when not set.
  * @returns The generated ESLint configuration.
  */
-const createConfig = (options: IOptions = {}): FlatConfigComposer<Linter.Config> => {
+const createConfig = (
+  options: IOptions = {},
+): FlatConfigComposer<Linter.Config> => {
   const normalizedOptions = resolveNormalizedOptions(options)
   const {
     capabilities,
